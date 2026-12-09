@@ -1,7 +1,7 @@
 # DevSecOps Lab – All 10 Experiments: Commands
 
-GitHub username: `pratik16952-ai`
-Email: `pratik.16952@sakec.ac.in`
+GitHub username: `<github-username>`
+Email: `<your-email>`
 OS assumed: Ubuntu (Linux terminal). Windows pe ho to WSL2 / Ubuntu VM use karo.
 
 ---
@@ -13,8 +13,8 @@ sudo apt update && sudo apt upgrade -y
 sudo apt install -y git curl wget unzip zip openjdk-17-jdk maven nodejs npm python3 python3-pip
 
 # Git identity
-git config --global user.name "pratik16952-ai"
-git config --global user.email "pratik.16952@sakec.ac.in"
+git config --global user.name "<github-username>"
+git config --global user.email "<your-email>"
 git config --global init.defaultBranch main
 git config --global --list
 ```
@@ -72,10 +72,10 @@ Pehle GitHub pe naya empty repo banao: `portfolio-website` (README/gitignore mat
 cd portfolio-website
 
 # Remote connect + push
-git remote add origin https://github.com/pratik16952-ai/portfolio-website.git
+git remote add origin https://github.com/<github-username>/portfolio-website.git
 git remote -v
 git branch -M main
-git push -u origin main          # username: pratik16952-ai, password: PAT token
+git push -u origin main          # username: <github-username>, password: PAT token
 
 # Feature branch push
 git checkout -b feature/contact
@@ -84,7 +84,7 @@ git add . && git commit -m "Add contact page"
 git push -u origin feature/contact
 
 # Clone (kisi aur folder me)
-cd ~ && git clone https://github.com/pratik16952-ai/portfolio-website.git clone-test
+cd ~ && git clone https://github.com/<github-username>/portfolio-website.git clone-test
 
 # Fetch / Pull
 git fetch origin
@@ -105,7 +105,7 @@ git restore <file>                # file ke changes discard
 git rm <file>                     # file delete + stage
 git mv old.html new.html          # rename
 git blame index.html
-git log --author="pratik16952-ai" --oneline
+git log --author="<github-username>" --oneline
 echo "node_modules/" > .gitignore
 
 # Pull Request: GitHub website pe feature/contact → main ka PR banao, merge karo.
@@ -162,7 +162,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/pratik16952-ai/portfolio-website.git'
+                git branch: 'main', url: 'https://github.com/<github-username>/portfolio-website.git'
             }
         }
         stage('Build') {
@@ -186,7 +186,7 @@ pipeline {
 ```groovy
 node {
     stage('Checkout') {
-        git branch: 'main', url: 'https://github.com/pratik16952-ai/portfolio-website.git'
+        git branch: 'main', url: 'https://github.com/<github-username>/portfolio-website.git'
     }
     stage('Build') {
         echo 'Building project...'
@@ -301,7 +301,7 @@ pipeline {
     agent any
     tools { maven 'Maven3' }   // Tools me jo naam diya
     stages {
-        stage('Checkout') { steps { git branch: 'main', url: 'https://github.com/pratik16952-ai/selenium-test.git' } }
+        stage('Checkout') { steps { git branch: 'main', url: 'https://github.com/<github-username>/selenium-test.git' } }
         stage('Test') { steps { sh 'mvn clean test' } }
     }
     post { always { junit 'target/surefire-reports/*.xml' } }
@@ -334,7 +334,7 @@ pipeline {
     agent any
     tools { maven 'Maven3' }
     stages {
-        stage('Checkout') { steps { git branch: 'main', url: 'https://github.com/pratik16952-ai/webapp.git' } }
+        stage('Checkout') { steps { git branch: 'main', url: 'https://github.com/<github-username>/webapp.git' } }
         stage('Build')    { steps { sh 'mvn clean package -DskipTests' } }
         stage('Test')     { steps { sh 'mvn test' } post { always { junit 'target/surefire-reports/*.xml' } } }
         stage('Deploy')   {
@@ -400,7 +400,7 @@ from http.server import SimpleHTTPRequestHandler, HTTPServer
 print("Server running on 5000")
 HTTPServer(("0.0.0.0", 5000), SimpleHTTPRequestHandler).serve_forever()
 EOF
-echo "<h1>Hello from Docker - pratik16952-ai</h1>" > index.html
+echo "<h1>Hello from Docker - <github-username></h1>" > index.html
 
 cat > Dockerfile <<'EOF'
 FROM python:3.12-slim
@@ -572,7 +572,7 @@ app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return "DevOps Project - pratik16952-ai"
+    return "DevOps Project - <github-username>"
 
 @app.route("/health")
 def health():
@@ -612,7 +612,7 @@ EOF
 
 git init && git add . && git commit -m "Initial DevOps project"
 git branch -M main
-git remote add origin https://github.com/pratik16952-ai/devops-project.git
+git remote add origin https://github.com/<github-username>/devops-project.git
 git push -u origin main
 ```
 (Pehle GitHub pe `devops-project` repo banao.)
@@ -636,7 +636,7 @@ pipeline {
         TAG   = "${BUILD_NUMBER}"
     }
     stages {
-        stage('Checkout') { steps { git branch: 'main', url: 'https://github.com/pratik16952-ai/devops-project.git' } }
+        stage('Checkout') { steps { git branch: 'main', url: 'https://github.com/<github-username>/devops-project.git' } }
         stage('Install & Test') {
             steps {
                 sh 'python3 -m venv venv && . venv/bin/activate && pip install -r requirements.txt && pytest -v --junitxml=report.xml'
@@ -829,7 +829,7 @@ resource "aws_instance" "app" {
 }
 
 resource "aws_s3_bucket" "storage" {
-  bucket = "devops-project-pratik16952-bucket-001"   # unique naam rakho
+  bucket = "devops-project-<unique-name>-bucket-001"   # unique naam rakho
 }
 
 output "public_ip" {
